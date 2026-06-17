@@ -5,6 +5,10 @@ The entry-point name ``arcade`` is the plugin namespace, so transitions are
 referenced as ``transition = "arcade.pacman"`` etc. in config.toml.
 """
 
+from led_ticker_arcade.pacman import Pacman, PacmanAlternating, PacmanReverse
+
 
 def register(api):
-    pass
+    api.transition("pacman")(Pacman)
+    api.transition("pacman_reverse")(PacmanReverse)
+    api.transition("pacman_alternating")(PacmanAlternating)

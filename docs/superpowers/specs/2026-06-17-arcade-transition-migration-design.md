@@ -117,14 +117,20 @@ calendar → `calendar.events`) and the transition precedent set by
 Scaffold + ports + tests + CI + README/CLAUDE.md → PR → (await explicit consent)
 → merge.
 
-## Phase 2 — the two hi-res transitions (own brainstorm before implementation)
+## Phase 2 — the two hi-res transitions (+ pokeball emoji)
 
-Outline (to be refined in its own brainstorm):
+**Now fully specced in `2026-06-17-arcade-phase2-hires-design.md`** (brainstorm
+done). The de-risking spike PASSED (plugin-bundled sprite renders through the
+public `render_hires_frame` at scale=4 — no mini Phase 0), the pokeball **emoji**
+was added to scope (moves to `arcade.pokeball` via `api.emoji`/`api.hires_emoji`;
+no nyancat emoji exists), and an independent review settled **no Pillow dep**.
+Outline retained for reference:
 - Bundle `nyancat.webp` + `pikachu-run-transparent.gif` under
   `src/led_ticker_arcade/sprites/`; configure hatchling to include the non-Python
   assets (force-include / package-data).
-- Add `Pillow` to `dependencies` (the hi-res path decodes the sprite files;
-  baseball imports `PIL.Image` similarly).
+- **No `Pillow` dependency** — arcade calls core's public `render_hires_frame`
+  (which owns the decode); the ported modules don't `import PIL`. Declare the
+  package whose API you call (`led-ticker`), not its transitive lib.
 - Port `nyancat.py` + `pokeball.py`: each family defines its own module-level
   `HiresSpec(sprite_path=Path(__file__).parent / "sprites" / "...", ...)`
   (and a `flip_horizontal=True` variant for `_reverse`); replace the
@@ -152,6 +158,19 @@ Outline:
   `transitions/sprites/`. **KEEP** `transitions/_hires_loader.py` /
   `render_hires_frame` / `HiresSpec` (public hi-res infra used by baseball +
   arcade) — verify nothing else in core references `HIRES_REGISTRY` after removal.
+- **Remove the pokeball emoji from core** (`pixel_emoji.py`): the lowres
+  `POKEBALL`, the hires `POKEBALL_HIRES`, `_generate_pokeball_hires`, the `_PB_*`
+  color constants, and both registry entries (`EMOJI_REGISTRY["pokeball"]`,
+  `HIRES_REGISTRY["pokeball"]`). It now ships as `arcade.pokeball`. Regenerate /
+  drop the `pokeball-low.png` / `pokeball-hi.png` emoji-preview assets.
+- **CONFIG MIGRATIONS — roll ALL user-facing slug changes into one pass** (per
+  the Phase 2 spec's "Phase 3 follow-through"): actionable load-time hints +
+  example/doc sweeps for the namespacing renames —
+  `transition = "<pacman|sailor_moon|nyancat|pokeball>[_reverse|_alternating]"` →
+  `arcade.<name>`, and the emoji `:pokeball:` → `:arcade.pokeball:`. Cover the ~7
+  example configs that use these transitions and `config.hires_emoji_test.example.toml`
+  (`:pokeball:`). Use the existing `test_plugin_hint.py` mechanism for the
+  transition hints; decide the emoji-hint surface during the Phase 3 brainstorm.
 - Migration hints: make a bare `transition = "nyancat"` (/ pacman / sailor_moon /
   pokeball / their variants) raise (or warn with) an actionable message pointing
   at `led-ticker-arcade` and `arcade.<name>`. Investigate the existing

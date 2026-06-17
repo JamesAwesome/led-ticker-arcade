@@ -7,6 +7,7 @@ referenced as ``transition = "arcade.pacman"`` etc. in config.toml.
 
 from led_ticker_arcade.nyancat import NyanCat, NyanCatAlternating, NyanCatReverse
 from led_ticker_arcade.pacman import Pacman, PacmanAlternating, PacmanReverse
+from led_ticker_arcade.pokeball import Pokeball, PokeballAlternating, PokeballReverse
 from led_ticker_arcade.sailor_moon import (
     SailorMoon,
     SailorMoonAlternating,
@@ -24,3 +25,6 @@ def register(api):
     api.transition("nyancat")(NyanCat)
     api.transition("nyancat_reverse")(NyanCatReverse)
     api.transition("nyancat_alternating")(NyanCatAlternating)
+    api.transition("pokeball")(Pokeball)
+    api.transition("pokeball_reverse")(PokeballReverse)
+    api.transition("pokeball_alternating")(PokeballAlternating)

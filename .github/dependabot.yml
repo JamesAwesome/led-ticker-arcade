@@ -1,0 +1,25 @@
+# Dependabot — automated dependency-update PRs for this led-ticker plugin.
+# GitHub Actions + Python deps (uv-managed pyproject under the `pip` umbrella).
+# Weekly; dev tooling grouped to keep PR noise low. led-ticker is a sibling
+# path/git dependency (not on PyPI), so Dependabot skips it.
+
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns:
+          - "ruff"
+          - "pytest*"

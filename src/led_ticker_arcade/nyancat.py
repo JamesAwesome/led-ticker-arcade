@@ -22,7 +22,9 @@ from led_ticker.plugin import (
 
 _SPRITE = Path(__file__).resolve().parent / "sprites" / "nyancat.webp"
 NYANCAT_SPEC = HiresSpec(sprite_path=_SPRITE, flip_horizontal=False, trail="rainbow")
-NYANCAT_SPEC_REVERSE = HiresSpec(sprite_path=_SPRITE, flip_horizontal=True, trail="rainbow")
+NYANCAT_SPEC_REVERSE = HiresSpec(
+    sprite_path=_SPRITE, flip_horizontal=True, trail="rainbow"
+)
 
 # RGB colors for the rainbow trail (top to bottom, 2px each = 12px)
 RAINBOW: list[ColorTuple] = [
@@ -261,6 +263,7 @@ class NyanCat:
 
     scale_switch_at: ClassVar[float] = SNAP_THRESHOLD
     _spec: ClassVar[HiresSpec] = NYANCAT_SPEC
+    min_frames: int = 0  # satisfies the Transition protocol (core used the default)
 
     def __init__(self, **kwargs: Any) -> None:
         pass
@@ -300,6 +303,7 @@ class NyanCatReverse:
 
     scale_switch_at: ClassVar[float] = SNAP_THRESHOLD
     _spec: ClassVar[HiresSpec] = NYANCAT_SPEC_REVERSE
+    min_frames: int = 0  # satisfies the Transition protocol (core used the default)
 
     def __init__(self, **kwargs: Any) -> None:
         pass
